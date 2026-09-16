@@ -36,3 +36,4 @@ run/
 logs/
 
 *.log
+.fabric/processedMods
