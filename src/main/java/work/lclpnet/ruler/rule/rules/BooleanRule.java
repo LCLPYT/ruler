@@ -1,8 +1,7 @@
 package work.lclpnet.ruler.rule.rules;
 
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.serialization.Codec;
-import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
 import net.minecraft.resources.Identifier;
 import work.lclpnet.ruler.rule.Rule;
 import work.lclpnet.ruler.rule.RuleKey;
@@ -62,8 +61,8 @@ public class BooleanRule implements Rule<Boolean> {
         }
 
         @Override
-        public SuggestionProvider<CommandSourceStack> getSuggestions() {
-            return (context, builder) -> builder
+        public ServerOnlyCustomSuggestion getSuggestions() {
+            return (_, _, builder) -> builder
                     .suggest("true")
                     .suggest("false")
                     .buildFuture();

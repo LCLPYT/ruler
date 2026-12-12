@@ -1,12 +1,13 @@
 package work.lclpnet.ruler.cmd;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.ChatFormatting;
@@ -17,11 +18,12 @@ import work.lclpnet.ruler.cmd.arg.WorldSuggestionProvider;
 import work.lclpnet.ruler.rule.RuleKey;
 import work.lclpnet.ruler.rule.Rules;
 
-import static me.lucko.fabric.api.permissions.v0.Permissions.require;
 import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.hasPermission;
 import static net.minecraft.commands.Commands.literal;
 import static work.lclpnet.kibu.translate.text.FormatWrapper.styled;
-import static work.lclpnet.ruler.Ruler.permission;
+import static work.lclpnet.ruler.cmd.RulerPermissions.nodeOrLevel;
+import static work.lclpnet.ruler.cmd.RulerPermissions.segment;
 
 public class RuleCommand {
 
@@ -37,38 +39,38 @@ public class RuleCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         var set = literal("set")
-                    .requires(require(permission("command.rule.set"), PermissionLevel.GAMEMASTERS));
+                    .requires(hasPermission(nodeOrLevel("command.rule.set", PermissionLevel.GAMEMASTERS)));
 
         var get = literal("get")
-                    .requires(require(permission("command.rule.get"), PermissionLevel.GAMEMASTERS));
+                    .requires(hasPermission(nodeOrLevel("command.rule.get", PermissionLevel.GAMEMASTERS)));
 
         WorldSuggestionProvider dimensions = new WorldSuggestionProvider();
 
         Rules.each(ruleKey -> {
             String id = ruleKey.identifier().toString();
 
-            var valueArg = argument("value", StringArgumentType.string())
+            var valueArg = argument("value", StringArgument.string())
                     .executes(ctx -> setRuleValue(ctx, ruleKey))
                     .then(argument("dimension", IdentifierArgument.id())
-                            .suggests(dimensions)
+                            .suggests(SuggestionProviders.serverOnly(dimensions))
                             .executes(ctx -> setDimensionRuleValue(ctx, ruleKey)));
 
             suggestValues(valueArg, ruleKey);
 
             set.then(literal(id)
-                    .requires(require(permission("command.rule.set." + id), PermissionLevel.GAMEMASTERS))
+                    .requires(hasPermission(nodeOrLevel("command.rule.set." + segment(ruleKey.identifier()), PermissionLevel.GAMEMASTERS)))
                     .then(valueArg));
 
             get.then(literal(id)
-                    .requires(require(permission("command.rule.get." + id), PermissionLevel.GAMEMASTERS))
+                    .requires(hasPermission(nodeOrLevel("command.rule.get." + segment(ruleKey.identifier()), PermissionLevel.GAMEMASTERS)))
                     .executes(ctx -> getRuleValue(ctx, ruleKey))
                     .then(argument("dimension", IdentifierArgument.id())
-                            .suggests(dimensions)
+                            .suggests(SuggestionProviders.serverOnly(dimensions))
                             .executes(ctx -> getDimensionRuleValue(ctx, ruleKey))));
         });
 
         return literal("rule")
-                .requires(require(permission("command.rule"), PermissionLevel.GAMEMASTERS))
+                .requires(hasPermission(nodeOrLevel("command.rule", PermissionLevel.GAMEMASTERS)))
                 .then(set)
                 .then(get);
     }
@@ -77,7 +79,7 @@ public class RuleCommand {
         var suggestions = ruleKey.getSuggestions();
 
         if (suggestions != null) {
-            argument.suggests(suggestions);
+            argument.suggests(SuggestionProviders.serverOnly(suggestions));
         }
     }
 
@@ -94,14 +96,14 @@ public class RuleCommand {
     }
 
     private int setRuleValue(CommandContext<CommandSourceStack> ctx, RuleKey<?, ?> key) {
-        String value = StringArgumentType.getString(ctx, "value");
+        String value = StringArgument.getString(ctx, "value");
         ServerLevel world = ctx.getSource().getLevel();
 
         return setRule(ctx, key, world, value);
     }
 
     private int setDimensionRuleValue(CommandContext<CommandSourceStack> ctx, RuleKey<?, ?> key) throws CommandSyntaxException {
-        String value = StringArgumentType.getString(ctx, "value");
+        String value = StringArgument.getString(ctx, "value");
         ServerLevel world = WorldSuggestionProvider.getWorld(ctx, "dimension");
 
         return setRule(ctx, key, world, value);

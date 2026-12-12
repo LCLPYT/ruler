@@ -41,7 +41,6 @@ dependencies {
     includeImpl(libs.kibu.fabric.hooks)
     includeImpl(libs.kibu.translation.api)
     includeImpl(libs.kibu.behaviour.api)
-    includeImpl(libs.fabric.permissions.api)
 
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)

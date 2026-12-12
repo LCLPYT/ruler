@@ -1,8 +1,7 @@
 package work.lclpnet.ruler.rule;
 
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.serialization.Codec;
-import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,7 +26,7 @@ public interface RuleKey<V, R extends Rule<V>> {
     }
 
     @Nullable
-    default SuggestionProvider<CommandSourceStack> getSuggestions() {
+    default ServerOnlyCustomSuggestion getSuggestions() {
         return null;
     }
 

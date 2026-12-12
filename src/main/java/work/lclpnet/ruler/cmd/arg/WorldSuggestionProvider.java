@@ -3,10 +3,11 @@ package work.lclpnet.ruler.cmd.arg;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
@@ -20,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
-public class WorldSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+public class WorldSuggestionProvider implements ServerOnlyCustomSuggestion {
 
     private static final DynamicCommandExceptionType INVALID_DIMENSION_EXCEPTION = new DynamicCommandExceptionType(id -> Component.translatable("argument.dimension.invalid", id));
     private final Predicate<ServerLevel> predicate;
@@ -34,9 +35,7 @@ public class WorldSuggestionProvider implements SuggestionProvider<CommandSource
     }
 
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
-        MinecraftServer server = context.getSource().getServer();
-
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         for (var key : server.levelKeys()) {
             ServerLevel world = server.getLevel(key);
             if (world == null) continue;

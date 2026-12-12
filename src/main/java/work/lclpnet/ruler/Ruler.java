@@ -27,10 +27,6 @@ public final class Ruler {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    public static String permission(String suffix) {
-        return MOD_ID + "." + suffix;
-    }
-
     private static class ApiHolder {
         private static final RulerApi instance = new RulerApiImpl();
     }

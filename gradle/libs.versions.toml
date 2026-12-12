@@ -1,17 +1,16 @@
 [versions]
-minecraft = "26.3"
-fabric-api = "0.160.5+26.3"
-fabric-loader = "0.19.5"
-fabric-loom = "1.17-SNAPSHOT"
+minecraft = "26.4"
+fabric-api = "0.169.3+26.4"
+fabric-loader = "0.20.1"
+fabric-loom = "1.19-SNAPSHOT"
 gradle-build-tools = "1.7.0"
 java = "25"
 kibu-hook-api = "1.5.0"
-kibu-access-lib = "0.18.0+26.3"
-kibu-hooks = "0.65.0+26.3"
-kibu-fabric-hooks = "0.5.1+26.3"
-kibu-translation-api = "0.27.0+26.3"
-kibu-behaviour-api = "0.1.0+26.3"
-fabric-permissions-api = "0.7.0"
+kibu-access-lib = "0.18.0+26.4"
+kibu-hooks = "0.65.0+26.4"
+kibu-fabric-hooks = "0.5.1+26.4"
+kibu-translation-api = "0.27.0+26.4"
+kibu-behaviour-api = "0.1.0+26.4"
 junit = "5.9.2"
 
 [plugins]
@@ -29,7 +28,6 @@ kibu-hooks = { module = "work.lclpnet.mods.kibu:kibu-hooks", version.ref = "kibu
 kibu-fabric-hooks = { module = "work.lclpnet.mods.kibu:kibu-fabric-hooks", version.ref = "kibu-fabric-hooks" }
 kibu-translation-api = { module = "work.lclpnet.mods.kibu:kibu-translation-api", version.ref = "kibu-translation-api" }
 kibu-behaviour-api = { module = "work.lclpnet.mods.kibu:kibu-behaviour-api", version.ref = "kibu-behaviour-api" }
-fabric-permissions-api = { module = "me.lucko:fabric-permissions-api", version.ref = "fabric-permissions-api" }
 fabric-loader-junit = { module = "net.fabricmc:fabric-loader-junit", version.ref = "fabric-loader" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit" }

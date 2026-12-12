@@ -41,13 +41,16 @@ If you want to modify or query the rules of a different dimension, you can pass 
 
 ## Permissions
 
-| Feature                 | Required permission                 |
-|-------------------------|-------------------------------------|
-| Use rule command        | ruler.command.rule                  |
-| Use rule set subcommand | ruler.command.rule.set              |
-| Modify rule value       | ruler.command.rule.set.&lt;rule&gt; |
-| Use rule get subcommand | ruler.command.rule.get              |
-| See rule value          | ruler.command.rule.get.&lt;rule&gt; |
+| Feature                 | Required permission                         |
+|-------------------------|---------------------------------------------|
+| Use rule command        | ruler:command.rule                          |
+| Use rule set subcommand | ruler:command.rule.set                      |
+| Modify rule value       | ruler:command.rule.set.&lt;namespace&gt;.&lt;path&gt; |
+| Use rule get subcommand | ruler:command.rule.get                      |
+| See rule value          | ruler:command.rule.get.&lt;namespace&gt;.&lt;path&gt; |
+
+Permissions are vanilla permission nodes (Minecraft 26.4+). Each one is also granted by op level 2.
+For example, modifying `ruler:fluid_flow` requires `ruler:command.rule.set.ruler.fluid_flow`.
 
 ## Migration guide
 If you want to migrate a world from Minecraft 1.21.11 or earlier to 26.1+, you need to move `<world>/data/ruler.dat` to `<world>/dimensions/<dimension>/data/ruler/rules.dat`.
